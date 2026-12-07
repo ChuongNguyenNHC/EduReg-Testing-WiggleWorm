@@ -1,45 +1,54 @@
-# Thực hành 9.3 – chạy kiểm thử đơn vị sau mỗi lần đẩy mã / tạo pull request (mục 9.5 giáo trình).
-# Kho này chứa nhiều dự án nên mỗi job đặt working-directory; trong kho riêng của nhóm, bỏ dòng đó nếu dự án nằm ở gốc.
 name: CI
-on: [push, pull_request]
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 
 jobs:
-  java-tests:
+  unit-tests:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: java/edureg-java
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-python@v5
         with:
-          distribution: temurin
-          java-version: '17'
-          cache: maven
-      - name: Chạy kiểm thử đơn vị
-        run: mvn -B test
-      - name: Lưu báo cáo kiểm thử và độ bao phủ
+          python-version: '3.11'
+          cache: 'pip'
+      - name: Cài đặt thư viện kiểm thử đơn vị
+        run: pip install pytest pytest-cov
+      - name: Chạy Unit Test & đo độ bao phủ nhánh (coverage.py)
+        run: |
+          mkdir -p reports
+          python -m pytest tests/unit -v --cov=app --cov-branch --cov-report=term-missing --cov-report=html --junitxml=reports/unit-results.xml
+      - name: Lưu báo cáo Unit Test & Coverage
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bao-cao-kiem-thu-java
+          name: bao-cao-unit-test-va-coverage
           path: |
-            java/edureg-java/target/surefire-reports/
-            java/edureg-java/target/site/jacoco/
+            reports/unit-results.xml
+            htmlcov/
 
-  dotnet-tests:
+  ui-tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-python@v5
         with:
-          dotnet-version: '10.0.x'   # trùng với TargetFramework trong .csproj (net8.0 → '8.0.x')
-      - name: Chạy kiểm thử NUnit
-        working-directory: dotnet
-        run: dotnet test --logger "trx" --collect:"XPlat Code Coverage"
-      - name: Lưu kết quả
+          python-version: '3.11'
+          cache: 'pip'
+      - name: Cài đặt thư viện Playwright & pytest
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+      - name: Chạy kiểm thử tự động giao diện Swag Labs
+        run: |
+          mkdir -p reports
+          python -m pytest tests/ui -v --browser chromium --junitxml=reports/ui-results.xml
+      - name: Lưu báo cáo UI Test
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bao-cao-kiem-thu-dotnet
-          path: dotnet/**/TestResults/
+          name: bao-cao-ui-test-playwright
+          path: reports/ui-results.xml
