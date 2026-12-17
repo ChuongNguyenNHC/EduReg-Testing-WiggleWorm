@@ -6,7 +6,7 @@ và duyệt trạng thái đơn hàng để phân tích CFG, V(G), đường cơ
 """
 
 
-def calculate_order_total(prices: list[float], tax_rate: float = 0.10) -> tuple[float, float, float]:
+def calculate_order_total(prices: list[float], tax_rate: float = 0.08) -> tuple[float, float, float]:
     """Khung khởi tạo tính Item total, Tax (8%) và Total (R06)."""
     if not prices:
         raise ValueError("Giỏ hàng trống")
