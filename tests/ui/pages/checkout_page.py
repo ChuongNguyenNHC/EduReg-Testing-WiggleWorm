@@ -1,4 +1,4 @@
-"""Page Object Model cho luồng Giỏ hàng -> Checkout: Your Information -> Overview (R05)."""
+"""Page Object Model cho luồng Giỏ hàng -> Your Information (R05) -> Overview -> Complete (R06)."""
 
 from playwright.sync_api import Locator, Page
 
@@ -9,6 +9,8 @@ class CheckoutPage:
     CART_URL = "https://www.saucedemo.com/cart.html"
     STEP_ONE_URL = "https://www.saucedemo.com/checkout-step-one.html"
     STEP_TWO_URL = "https://www.saucedemo.com/checkout-step-two.html"
+    COMPLETE_URL = "https://www.saucedemo.com/checkout-complete.html"
+    INVENTORY_URL = "https://www.saucedemo.com/inventory.html"
 
     def __init__(self, page: Page) -> None:
         self.page = page
@@ -24,6 +26,13 @@ class CheckoutPage:
         self.checkout_button: Locator = page.locator('[data-test="checkout"]')
         self.overview_item_names: Locator = page.locator('[data-test="inventory-item-name"]')
         self.total_label: Locator = page.locator('[data-test="total-label"]')
+        # R06 – trang Checkout: Overview và Checkout: Complete!
+        self.overview_item_prices: Locator = page.locator('[data-test="inventory-item-price"]')
+        self.subtotal_label: Locator = page.locator('[data-test="subtotal-label"]')
+        self.tax_label: Locator = page.locator('[data-test="tax-label"]')
+        self.finish_button: Locator = page.locator('[data-test="finish"]')
+        self.complete_header: Locator = page.locator('[data-test="complete-header"]')
+        self.back_home_button: Locator = page.locator('[data-test="back-to-products"]')
 
     def add_product_to_cart(self, product_slug: str = "sauce-labs-backpack") -> None:
         """Thêm sản phẩm ở trang Products (mặc định: Sauce Labs Backpack)."""
@@ -45,7 +54,7 @@ class CheckoutPage:
         self.fill_information(first_name, last_name, postal_code)
         self.continue_button.click()
 
-
+    # ---------- R06: Xem lại đơn & Hoàn tất (Nguyễn Quỳnh Như) ----------
 
     def go_to_overview(
         self, product_slugs: list[str], first_name: str = "Nhu", last_name: str = "Nguyen", postal_code: str = "700000"
@@ -71,4 +80,3 @@ class CheckoutPage:
     def back_home(self) -> None:
         """Bấm Back Home ở trang Complete."""
         self.back_home_button.click()
-
