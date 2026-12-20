@@ -44,3 +44,31 @@ class CheckoutPage:
         """Nhập đủ 3 trường rồi bấm Continue."""
         self.fill_information(first_name, last_name, postal_code)
         self.continue_button.click()
+
+
+
+    def go_to_overview(
+        self, product_slugs: list[str], first_name: str = "Nhu", last_name: str = "Nguyen", postal_code: str = "700000"
+    ) -> None:
+        """Thêm các sản phẩm -> giỏ -> Checkout -> nhập thông tin -> Continue (đến trang Overview)."""
+        for slug in product_slugs:
+            self.add_product_to_cart(slug)
+        self.open_checkout_form()
+        self.submit(first_name, last_name, postal_code)
+
+    def read_money(self, label: Locator) -> float:
+        """Đọc số tiền từ nhãn dạng 'Item total: $29.99' / 'Tax: $2.40' / 'Total: $32.39'."""
+        return float(label.inner_text().split("$")[-1])
+
+    def get_overview_line_prices(self) -> list[float]:
+        """Giá từng dòng sản phẩm trên trang Overview."""
+        return [float(p.replace("$", "")) for p in self.overview_item_prices.all_inner_texts()]
+
+    def finish(self) -> None:
+        """Bấm Finish ở trang Overview."""
+        self.finish_button.click()
+
+    def back_home(self) -> None:
+        """Bấm Back Home ở trang Complete."""
+        self.back_home_button.click()
+
