@@ -51,8 +51,8 @@ def test_r04_cart_displays_added_items_and_removes(page: Page) -> None:
     page.locator("[data-test='shopping-cart-link']").click()
 
     expect(page).to_have_url(re.compile(r".*cart\.html"))
-page.wait_for_url(re.compile(r".*cart\.html"))
-expect(page.locator(".cart_item .inventory_item_name")).to_have_text("Sauce Labs Backpack")
+    page.wait_for_url(re.compile(r".*cart\.html"))
+    expect(page.locator(".cart_item .inventory_item_name")).to_have_text("Sauce Labs Backpack")
     # Xóa sản phẩm trong trang giỏ hàng
     page.locator("[data-test='remove-sauce-labs-backpack']").click()
     expect(page.locator(".cart_item")).to_have_count(0)
