@@ -16,8 +16,8 @@
 ## Lời thoại chi tiết & Thao tác màn hình
 
 ### Phân đoạn 1 (0:00 – 0:35) | Slide 1 → Slide 2 (Giới thiệu & Thiết kế 21 ca R05)
-> *(Mở Slide 1 – nối tiếp sau lời chuyển của Ngân)*
-> “Cảm ơn bạn Ngân. Xin chào thầy Lê Thanh Thoại, em là **Lê Hoàng Phong**, MSSV **50.01.104.117**. Trong dự án Nhóm 6 – WiggleWorm, em phụ trách kiểm thử chức năng **R05 – Biểu mẫu Checkout**, kiểm thử hộp trắng **Hàm 2** kiểm tra dữ liệu checkout, **3 kịch bản tự động UI** và tổng hợp **Phụ lục AI**.
+> *(Mở Slide 1 )*
+> “Xin chào thầy Lê Thanh Thoại, em là **Lê Hoàng Phong**, MSSV **50.01.104.117**. Trong dự án Nhóm 6 – WiggleWorm, em phụ trách kiểm thử chức năng **R05 – Biểu mẫu Checkout**, kiểm thử hộp trắng **Hàm 2** kiểm tra dữ liệu checkout, **3 kịch bản tự động UI** và tổng hợp **Phụ lục AI**.
 >
 > *(Chuyển Slide 2)*
 > Với R05, em thiết kế **21 ca kiểm thử thủ công (`TC-R05-01` đến `TC-R05-21`)** bằng **Phân lớp tương đương** cho dữ liệu hợp lệ và không hợp lệ, **Phân tích giá trị biên** cho độ dài tên 1/50/51 ký tự và mã bưu chính 5/6/7 chữ số, cùng **Chuyển trạng thái** khi bấm Cancel.”
@@ -54,11 +54,8 @@ python -m pytest tests/ui/test_r05_checkout.py -v --headed --browser chromium
 python -m pytest tests/unit --cov=app.checkout_validation --cov-branch --cov-report=term-missing
 ```
 
-> “Cuối cùng, về **Phụ lục AI**: AI giúp nhóm gợi ý ca kiểm thử, khung code và nháp báo cáo lỗi, nhưng mọi kết quả đều phải chạy thực tế để kiểm chứng, và có những chỗ AI ghi sai so với thực tế đã được nhóm sửa lại. Tiếp theo, xin mời bạn **Như** trình bày phần R06 và hộp trắng Hàm 3 ạ.”
+> “Cuối cùng, về **Phụ lục AI**: AI giúp nhóm gợi ý ca kiểm thử, khung code và nháp báo cáo lỗi, nhưng mọi kết quả đều phải chạy thực tế để kiểm chứng, và có những chỗ AI ghi sai so với thực tế đã được nhóm sửa lại”
 
 ---
 
-## Ghi chú trước khi quay
-- Đảm bảo số liệu trên video khớp với hồ sơ cuối cùng: nếu sau này có thay đổi số ca Pass/Fail của R05 (ví dụ chạy lại `TC-R05-03`), sửa lại cả Slide 1–3 và câu thoại ở Phân đoạn 2.
-- Nếu mạng chậm khiến Playwright báo timeout, chạy thử trước một lần để chắc chắn 6/6 `PASSED`, hoặc quay phần này riêng rồi ghép.
-- Nhắc đúng thứ tự cả nhóm: Đại → Chương → Ngân → **Phong** → Như.
+
