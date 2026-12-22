@@ -6,3 +6,6 @@ htmlcov/
 reports/
 .env
 .venv/
+
+# Office temporary lock files
+~$*
